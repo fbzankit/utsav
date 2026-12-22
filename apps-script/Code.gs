@@ -24,7 +24,7 @@ function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = getSpreadsheet_();
     var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(HEADERS);
@@ -54,13 +54,36 @@ function doPost(e) {
              '<td style="border:1px solid #ddd">' + esc_(r[1]) + '</td></tr>';
     }).join('') + '</table>' +
     '<p><a href="tel:+91' + phone + '">Call</a> &nbsp;|&nbsp; <a href="https://wa.me/91' + phone + '">WhatsApp</a> &nbsp;|&nbsp; ' +
-    '<a href="' + SpreadsheetApp.getActiveSpreadsheet().getUrl() + '">Open Sheet</a></p>';
+    '<a href="' + getSpreadsheet_().getUrl() + '">Open Sheet</a></p>';
 
   var opts = { to: to, subject: 'New Lead: ' + name + ' (+91 ' + phone + ')', htmlBody: html };
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) opts.replyTo = email;
   MailApp.sendEmail(opts);
 
   return json_({ ok: true });
+}
+
+// Works whether the script is opened from a Sheet or created standalone at script.google.com.
+// Standalone: creates a "Green Lotus Utsav Leads" sheet in your Drive on first use and remembers it.
+function getSpreadsheet_() {
+  var ss = null;
+  try { ss = SpreadsheetApp.getActiveSpreadsheet(); } catch (err) {}
+  if (ss) return ss;
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty('SHEET_ID');
+  if (id) return SpreadsheetApp.openById(id);
+  ss = SpreadsheetApp.create('Green Lotus Utsav Leads');
+  props.setProperty('SHEET_ID', ss.getId());
+  return ss;
+}
+
+// Run this once from the editor (select "setup", click Run) to grant permissions and send a test email.
+function setup() {
+  var ss = getSpreadsheet_();
+  var to = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
+  MailApp.sendEmail(to, 'Green Lotus Utsav: lead alerts are working',
+    'Leads will be saved here: ' + ss.getUrl());
+  Logger.log('Test email sent to ' + to + '. Sheet: ' + ss.getUrl());
 }
 
 function doGet() {
