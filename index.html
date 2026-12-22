@@ -776,6 +776,66 @@ footer {
   .highlights-grid { grid-template-columns: 1fr; }
   .hero-carousel { height: 200px; }
 }
+
+/* ─── LEAD FORM MODAL ─── */
+.lead-overlay {
+  position: fixed; inset: 0; z-index: 10000;
+  background: rgba(10, 25, 18, 0.78);
+  display: none; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.lead-overlay.open { display: flex; animation: leadFade .3s ease; }
+@keyframes leadFade { from { opacity: 0; } to { opacity: 1; } }
+.lead-modal {
+  background: #fff; width: 100%; max-width: 420px;
+  border-radius: 10px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.45);
+  max-height: calc(100vh - 32px); overflow-y: auto;
+}
+.lead-head {
+  background: var(--green); color: #fff; text-align: center;
+  padding: 22px 24px 18px;
+}
+.lead-head img { height: 46px; margin: 0 auto 10px; width: auto; }
+.lead-head h3 { font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 600; }
+.lead-head p { font-size: 13px; opacity: .85; margin-top: 4px; }
+.lead-body { padding: 22px 24px 24px; }
+.lead-field { margin-bottom: 14px; }
+.lead-field label {
+  display: block; font-family: 'Poppins', sans-serif; font-size: 13px;
+  font-weight: 500; color: var(--dark); margin-bottom: 5px;
+}
+.lead-field label span { color: #c0392b; }
+.lead-field input, .lead-field select {
+  width: 100%; padding: 11px 12px; font-size: 15px; font-family: inherit;
+  border: 1px solid #ccd3cf; border-radius: 5px; background: #fff; color: var(--dark);
+}
+.lead-field input:focus, .lead-field select:focus {
+  outline: none; border-color: var(--green-light);
+  box-shadow: 0 0 0 3px rgba(45,122,79,.15);
+}
+.lead-field.invalid input, .lead-field.invalid select { border-color: #c0392b; }
+.lead-err { display: none; color: #c0392b; font-size: 12px; margin-top: 4px; }
+.lead-field.invalid .lead-err { display: block; }
+.lead-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.lead-submit {
+  width: 100%; padding: 13px; border: 0; border-radius: 5px; cursor: pointer;
+  background: var(--green-light); color: #fff;
+  font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 600;
+}
+.lead-submit:hover { background: var(--green-mid); }
+.lead-submit:disabled { opacity: .65; cursor: wait; }
+.lead-note { font-size: 11.5px; color: var(--gray); text-align: center; margin-top: 10px; }
+.lead-msg { display: none; font-size: 13px; text-align: center; margin-top: 10px; color: #c0392b; }
+.lead-thanks { display: none; text-align: center; padding: 34px 24px; }
+.lead-thanks .tick {
+  width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 14px;
+  background: var(--green-light); color: #fff; font-size: 30px; line-height: 58px;
+}
+.lead-thanks h3 { font-family: 'Poppins', sans-serif; color: var(--green); font-size: 20px; }
+.lead-thanks p { margin-top: 6px; font-size: 14px; }
+.lead-done .lead-head, .lead-done .lead-body { display: none; }
+.lead-done .lead-thanks { display: block; }
 </style>
 </head>
 <body>
@@ -783,11 +843,11 @@ footer {
 <!-- ─── HEADER ─── -->
 <header id="header">
   <div class="top-bar">
-    <a href="tel:+918558000902">
+    <a href="tel:+919779544405">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.11 2.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.11 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
-      +91 85580 00902
+      +91 97795 44405
     </a>
-    <a href="https://wa.me/918558000902" target="_blank">
+    <a href="https://wa.me/919779544405" target="_blank">
       <svg width="14" height="14" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C8.268 3 2 9.268 2 17c0 2.511.661 4.867 1.818 6.905L2 31l7.315-1.696A13.934 13.934 0 0016 31c7.732 0 14-6.268 14-14S23.732 3 16 3zm0 25.846a11.879 11.879 0 01-6.072-1.661l-.435-.258-4.508 1.046 1.12-3.994-.281-.459A11.817 11.817 0 014.154 17C4.154 10.457 9.457 5.154 16 5.154S27.846 10.457 27.846 17 22.543 28.846 16 28.846zm6.5-8.854c-.357-.179-2.11-1.04-2.437-1.16-.328-.119-.566-.179-.804.179-.237.357-.921 1.16-1.129 1.398-.208.238-.417.268-.774.089a9.76 9.76 0 01-2.876-1.774 10.76 10.76 0 01-1.99-2.477c-.208-.357-.022-.55.157-.728.16-.16.357-.417.536-.625.178-.209.238-.357.357-.595.119-.238.06-.447-.03-.625-.089-.179-.804-1.937-1.101-2.652-.29-.696-.585-.601-.804-.612l-.685-.012c-.238 0-.625.089-.952.447-.327.357-1.25 1.22-1.25 2.977s1.28 3.452 1.458 3.69c.179.237 2.52 3.847 6.103 5.394.853.368 1.52.588 2.04.752.857.272 1.637.234 2.254.142.688-.102 2.11-.863 2.408-1.696.297-.833.297-1.547.208-1.696-.089-.149-.327-.238-.685-.417z"/></svg>
       WhatsApp
     </a>
@@ -803,7 +863,7 @@ footer {
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#location">Location</a></li>
       <li><a href="#pricelist">Price List</a></li>
-      <li><a href="tel:+918558000902" class="header-btn">📞 Call Now</a></li>
+      <li><a href="tel:+919779544405" class="header-btn">📞 Call Now</a></li>
     </ul>
     <div class="hamburger" onclick="toggleMenu()">
       <span></span><span></span><span></span>
@@ -816,7 +876,7 @@ footer {
     <li><a href="#gallery" onclick="toggleMenu()">Gallery</a></li>
     <li><a href="#location" onclick="toggleMenu()">Location</a></li>
     <li><a href="#pricelist" onclick="toggleMenu()">Price List</a></li>
-    <li><a href="tel:+918558000902" onclick="toggleMenu()">📞 Call +91 8558000902</a></li>
+    <li><a href="tel:+919779544405" onclick="toggleMenu()">📞 Call +91 9779544405</a></li>
   </ul>
 </header>
 
@@ -943,7 +1003,7 @@ footer {
       </div>
     </div>
     <div class="floor-plans-footer">
-      <a href="https://wa.me/918558000902?text=Hi%2C%20I%20want%20to%20see%20all%20Floor%20Plans%20of%20Green%20Lotus%20Utsav" target="_blank" class="btn btn-green-outline">💬 WhatsApp for All Floor Plans</a>
+      <a href="https://wa.me/919779544405?text=Hi%2C%20I%20want%20to%20see%20all%20Floor%20Plans%20of%20Green%20Lotus%20Utsav" target="_blank" class="btn btn-green-outline">💬 WhatsApp for All Floor Plans</a>
     </div>
   </div>
 </section>
@@ -959,14 +1019,14 @@ footer {
     <div class="master-grid">
       <img src="assets/images/Green-Lotus-Utsav-Site-Plan-944x1024.jpg" alt="Green Lotus Utsav Site Plan" onclick="openLightbox(this.src)">
       <div class="master-info">
-        <p class="master-call">📞 Call +91 85580 00902</p>
+        <p class="master-call">📞 Call +91 97795 44405</p>
         <ul class="location-points">
           <li>Green Residences at PR-7 International Airport Road, Zirakpur</li>
           <li>3, 3+S, 4, 5+S, 5 BHK Duplex &amp; 6 BHK Duplex Green Apartments</li>
           <li>Penthouses &amp; Shops</li>
         </ul>
         <div style="margin-top:24px">
-          <a href="https://wa.me/918558000902?text=Hi%2C%20I%20want%20to%20see%20the%20Master%20Plan%20of%20Green%20Lotus%20Utsav" target="_blank" class="btn btn-white-outline">💬 WhatsApp for Master Plan</a>
+          <a href="https://wa.me/919779544405?text=Hi%2C%20I%20want%20to%20see%20the%20Master%20Plan%20of%20Green%20Lotus%20Utsav" target="_blank" class="btn btn-white-outline">💬 WhatsApp for Master Plan</a>
         </div>
       </div>
     </div>
@@ -987,7 +1047,7 @@ footer {
       <img src="assets/images/green-lotus-utsav-2-1024x768.jpg"          alt="Green Lotus Utsav"          onclick="openLightbox(this.src)">
     </div>
     <div class="gallery-footer">
-      <a href="https://wa.me/918558000902?text=Hi%2C%20I%20want%20to%20see%20more%20pictures%20of%20Green%20Lotus%20Utsav" target="_blank" class="btn btn-green-outline">💬 WhatsApp for More Pictures</a>
+      <a href="https://wa.me/919779544405?text=Hi%2C%20I%20want%20to%20see%20more%20pictures%20of%20Green%20Lotus%20Utsav" target="_blank" class="btn btn-green-outline">💬 WhatsApp for More Pictures</a>
     </div>
   </div>
 </section>
@@ -1042,7 +1102,7 @@ footer {
     </table>
     <div class="price-cta">
       <h3>Click Below on WhatsApp to Get Latest Price List of Green Lotus Utsav.</h3>
-      <a href="https://wa.me/918558000902?text=Hi%2C%20I%20want%20to%20know%20the%20latest%20price%20list%20of%20Green%20Lotus%20Utsav" target="_blank" class="btn btn-green-outline" style="font-size:15px;padding:13px 30px">
+      <a href="https://wa.me/919779544405?text=Hi%2C%20I%20want%20to%20know%20the%20latest%20price%20list%20of%20Green%20Lotus%20Utsav" target="_blank" class="btn btn-green-outline" style="font-size:15px;padding:13px 30px">
         💬 Get Latest Price List on WhatsApp
       </a>
     </div>
@@ -1057,8 +1117,8 @@ footer {
       <p>We serve you the best</p>
     </div>
     <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
-      <a href="tel:+918558000902" class="btn btn-white-outline">📞 Call +91 8558000902</a>
-      <a href="https://wa.me/918558000902?text=Hi%2C%20I%20want%20to%20book%20a%20unit%20in%20Green%20Lotus%20Utsav" target="_blank" class="btn btn-white-outline">💬 Book on WhatsApp</a>
+      <a href="tel:+919779544405" class="btn btn-white-outline">📞 Call +91 9779544405</a>
+      <a href="https://wa.me/919779544405?text=Hi%2C%20I%20want%20to%20book%20a%20unit%20in%20Green%20Lotus%20Utsav" target="_blank" class="btn btn-white-outline">💬 Book on WhatsApp</a>
     </div>
   </div>
 </section>
@@ -1082,19 +1142,19 @@ footer {
           <li><a href="#gallery">Gallery</a></li>
           <li><a href="#location">Location</a></li>
           <li><a href="#pricelist">Price List</a></li>
-          <li><a href="https://wa.me/918558000902" target="_blank">Contact via WhatsApp</a></li>
+          <li><a href="https://wa.me/919779544405" target="_blank">Contact via WhatsApp</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Quick Connect</h4>
         <p><strong>Address:</strong><br>PR 7, 200 ft Wide Airport Road, Zirakpur, Punjab</p>
-        <p style="margin-top:12px"><strong>Mobile:</strong><br><a href="tel:+918558000902">+91 8558000902</a></p>
+        <p style="margin-top:12px"><strong>Mobile:</strong><br><a href="tel:+919779544405">+91 9779544405</a></p>
         <p style="margin-top:6px"><strong>RERA No:</strong><br>PBRERA-SAS79-PRO425</p>
       </div>
       <div class="footer-col">
         <h4>Get Price List</h4>
         <p style="margin-bottom:14px">WhatsApp us to get the latest price list and exclusive offers.</p>
-        <a href="https://wa.me/918558000902?text=Hi%2C%20please%20send%20me%20the%20price%20list%20of%20Green%20Lotus%20Utsav" target="_blank"
+        <a href="https://wa.me/919779544405?text=Hi%2C%20please%20send%20me%20the%20price%20list%20of%20Green%20Lotus%20Utsav" target="_blank"
            class="btn" style="background:#25d366;color:#fff;border-radius:8px;padding:11px 18px;font-size:14px;font-family:'Poppins',sans-serif;font-weight:600">
           💬 WhatsApp Now
         </a>
@@ -1107,7 +1167,7 @@ footer {
 </footer>
 
 <!-- ─── FLOATING WHATSAPP ─── -->
-<a href="https://wa.me/918558000902?text=Hi%2C%20I%20want%20to%20know%20more%20about%20Green%20Lotus%20Utsav" target="_blank" class="whatsapp-float" id="waFloat">
+<a href="https://wa.me/919779544405?text=Hi%2C%20I%20want%20to%20know%20more%20about%20Green%20Lotus%20Utsav" target="_blank" class="whatsapp-float" id="waFloat">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
     <path d="M28 16c0 6.627-5.373 12-12 12-2.528 0-4.872-.782-6.807-2.116L5.09 26.91l1.075-4.029A11.817 11.817 0 014 16C4 9.373 9.373 4 16 4s12 5.373 12 12z" fill="url(#wag)"/>
     <path fill-rule="evenodd" clip-rule="evenodd" d="M16 30C23.732 30 30 23.732 30 16S23.732 2 16 2 2 8.268 2 16c0 2.511.661 4.867 1.818 6.905L2 30l7.315-1.696A13.934 13.934 0 0016 30zm0-2.154c6.543 0 11.846-5.303 11.846-11.846S22.543 4.154 16 4.154 4.154 9.457 4.154 16s5.303 11.846 11.846 11.846z" fill="white"/>
@@ -1123,7 +1183,46 @@ footer {
 
 <!-- ─── MOBILE CALL BAR ─── -->
 <div class="call-bar" id="callBar">
-  <a href="tel:8558000902">📞 Call +91 8558000902</a>
+  <a href="tel:9779544405">📞 Call +91 9779544405</a>
+</div>
+
+<!-- ─── LEAD FORM MODAL ─── -->
+<div class="lead-overlay" id="leadOverlay" role="dialog" aria-modal="true" aria-labelledby="leadTitle">
+  <div class="lead-modal" id="leadModal">
+    <div class="lead-head">
+      <img src="assets/images/Green-Lotus-Utsav-Logo-Wide-White.png" alt="Green Lotus Utsav">
+      <h3 id="leadTitle">Get Price List &amp; Floor Plans</h3>
+      <p>Share your details to view the site and get the latest offers</p>
+    </div>
+    <form class="lead-body" id="leadForm" novalidate>
+      <div class="lead-field" data-f="name">
+        <label for="leadName">Full Name <span>*</span></label>
+        <input type="text" id="leadName" name="name" autocomplete="name" maxlength="80" required>
+        <div class="lead-err">Please enter your name</div>
+      </div>
+      <div class="lead-field" data-f="phone">
+        <label for="leadPhone">Mobile Number <span>*</span></label>
+        <input type="tel" id="leadPhone" name="phone" autocomplete="tel" inputmode="numeric" maxlength="14" placeholder="10-digit mobile number" required>
+        <div class="lead-err">Please enter a valid 10-digit mobile number</div>
+      </div>
+      <div class="lead-field" data-f="email">
+        <label for="leadEmail">Email</label>
+        <input type="email" id="leadEmail" name="email" autocomplete="email" maxlength="120">
+        <div class="lead-err">Please enter a valid email</div>
+      </div>
+      <div class="lead-hp" aria-hidden="true">
+        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <button type="submit" class="lead-submit" id="leadSubmit">Submit &amp; View Details</button>
+      <div class="lead-msg" id="leadMsg">Something went wrong. Please try again or call +91 97795 44405.</div>
+      <p class="lead-note">Your details are safe with us. We'll never spam you.</p>
+    </form>
+    <div class="lead-thanks">
+      <div class="tick">&#10003;</div>
+      <h3>Thank You!</h3>
+      <p>Our team will contact you shortly.</p>
+    </div>
+  </div>
 </div>
 
 <!-- ─── LIGHTBOX ─── -->
@@ -1201,6 +1300,78 @@ window.addEventListener('scroll', function() {
   document.getElementById('header').style.boxShadow =
     window.scrollY > 60 ? '0 3px 18px rgba(0,0,0,0.4)' : '0 2px 10px rgba(0,0,0,0.3)';
 });
+
+// ─── Lead form modal ───
+// Paste your Google Apps Script Web App URL here (see apps-script/SETUP.md)
+var LEAD_SCRIPT_URL = '';
+(function() {
+  var KEY = 'glu_lead_submitted';
+  var overlay = document.getElementById('leadOverlay');
+  var modal = document.getElementById('leadModal');
+  var form = document.getElementById('leadForm');
+  var btn = document.getElementById('leadSubmit');
+  var msg = document.getElementById('leadMsg');
+
+  var done = false;
+  try { done = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (!done) {
+    setTimeout(function() {
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('leadName').focus();
+    }, 1200);
+  }
+
+  function setInvalid(f, bad) {
+    form.querySelector('[data-f="' + f + '"]').classList.toggle('invalid', bad);
+    return bad;
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    msg.style.display = 'none';
+    var name = form.name.value.trim();
+    var phone = form.phone.value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+    var email = form.email.value.trim();
+
+    var bad = false;
+    bad = setInvalid('name', name.length < 2) || bad;
+    bad = setInvalid('phone', !/^[6-9]\d{9}$/.test(phone)) || bad;
+    bad = setInvalid('email', email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) || bad;
+    if (bad) { var first = form.querySelector('.invalid input, .invalid select'); if (first) first.focus(); return; }
+
+    var data = new URLSearchParams({
+      name: name, phone: phone, email: email,
+      website: form.website.value,
+      page: location.href, referrer: document.referrer
+    });
+
+    function finish() {
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      modal.classList.add('lead-done');
+      setTimeout(function() {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }, 2200);
+    }
+
+    if (!LEAD_SCRIPT_URL) { console.warn('LEAD_SCRIPT_URL is not set: lead not saved', Object.fromEntries(data)); finish(); return; }
+
+    btn.disabled = true; btn.textContent = 'Submitting...';
+    fetch(LEAD_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: data })
+      .then(finish)
+      .catch(function() {
+        msg.style.display = 'block';
+        btn.disabled = false; btn.textContent = 'Submit & View Details';
+      });
+  });
+
+  form.querySelectorAll('input, select').forEach(function(el) {
+    el.addEventListener('input', function() {
+      var f = el.closest('.lead-field'); if (f) f.classList.remove('invalid');
+    });
+  });
+})();
 </script>
 </body>
 </html>
