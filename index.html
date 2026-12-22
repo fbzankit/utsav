@@ -1210,6 +1210,17 @@ footer {
         <input type="email" id="leadEmail" name="email" autocomplete="email" maxlength="120">
         <div class="lead-err">Please enter a valid email</div>
       </div>
+      <div class="lead-field" data-f="budget">
+        <label for="leadBudget">Budget <span>*</span></label>
+        <select id="leadBudget" name="budget" required>
+          <option value="">Select your budget</option>
+          <option>Less than 50 Lakh</option>
+          <option>50 Lakh to 1 Cr</option>
+          <option>1 Cr to 2 Cr</option>
+          <option>More than 2 Cr</option>
+        </select>
+        <div class="lead-err">Please select your budget</div>
+      </div>
       <div class="lead-hp" aria-hidden="true">
         <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       </div>
@@ -1333,15 +1344,17 @@ var LEAD_SCRIPT_URL = '';
     var name = form.name.value.trim();
     var phone = form.phone.value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
     var email = form.email.value.trim();
+    var budget = form.budget.value;
 
     var bad = false;
     bad = setInvalid('name', name.length < 2) || bad;
     bad = setInvalid('phone', !/^[6-9]\d{9}$/.test(phone)) || bad;
+    bad = setInvalid('budget', !budget) || bad;
     bad = setInvalid('email', email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) || bad;
     if (bad) { var first = form.querySelector('.invalid input, .invalid select'); if (first) first.focus(); return; }
 
     var data = new URLSearchParams({
-      name: name, phone: phone, email: email,
+      name: name, phone: phone, email: email, budget: budget,
       website: form.website.value,
       page: location.href, referrer: document.referrer
     });

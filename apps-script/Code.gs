@@ -7,7 +7,7 @@
 // Email address that receives lead alerts. Leave blank to use the Google account that owns this script.
 var NOTIFY_EMAIL = 'sourav.grover94@gmail.com, ankit03992@gmail.com';
 var SHEET_NAME = 'Leads';
-var HEADERS = ['Date & Time', 'Name', 'Mobile', 'Email', 'Page', 'Referrer'];
+var HEADERS = ['Date & Time', 'Name', 'Mobile', 'Email', 'Budget', 'Page', 'Referrer'];
 
 function doPost(e) {
   var p = (e && e.parameter) || {};
@@ -18,6 +18,7 @@ function doPost(e) {
   var name = clean_(p.name, 80);
   var phone = clean_(p.phone, 15).replace(/\D/g, '');
   var email = clean_(p.email, 120);
+  var budget = clean_(p.budget, 40);
   if (!name || !/^[6-9]\d{9}$/.test(phone)) return json_({ ok: false, error: 'invalid' });
 
   var lock = LockService.getScriptLock();
@@ -35,6 +36,7 @@ function doPost(e) {
       safe_(name),
       "'" + phone,
       safe_(email),
+      safe_(budget),
       safe_(clean_(p.page, 300)),
       safe_(clean_(p.referrer, 300))
     ]);
@@ -43,7 +45,7 @@ function doPost(e) {
   }
 
   var to = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
-  var rows = [['Name', name], ['Mobile', '+91 ' + phone], ['Email', email || '-'],
+  var rows = [['Name', name], ['Mobile', '+91 ' + phone], ['Email', email || '-'], ['Budget', budget || '-'],
               ['Page', p.page || '-'], ['Referrer', p.referrer || '-']];
   var html = '<h2 style="color:#1a3c2e;font-family:Arial">New Lead: Green Lotus Utsav</h2>' +
     '<table cellpadding="8" style="border-collapse:collapse;font-family:Arial;font-size:14px">' +
